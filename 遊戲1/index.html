@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>月子生活迷思大破解之清潔衛生篇｜衛教互動小遊戲</title>
+  <meta
+    name="description"
+    content="坐月子不能洗頭、不能刷牙、只能一直躺著嗎？快來挑戰《月子生活迷思大破解之清潔衛生篇》4 題是非問答，破除常見產後迷思，輕鬆拿滿 100 分！"
+  />
+
+  <!-- Open Graph / Facebook 社群分享中繼資訊 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="臺南市到宅坐月子 衛教互動遊戲" />
+  <meta property="og:title" content="月子生活迷思大破解之清潔衛生篇｜測測你對產後照護了解多少！" />
+  <meta
+    property="og:description"
+    content="共 4 題趣味是非問答，每題 25 分、總分 100 分！一起認識「均衡飲食、適度活動、良好清潔與保暖」的正確坐月子觀念。"
+  />
+  <meta property="og:image" content="assets/og-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="月子生活迷思大破解之清潔衛生篇 衛教互動遊戲預覽圖" />
+  <!-- 部署至靜態網站後，建議填入實際 HTTPS 網址以利 Facebook 爬蟲抓取 -->
+  <!-- <meta property="og:url" content="https://your-domain.example.com/" /> -->
+
+  <!-- Twitter / 通用社群卡片中繼資訊 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="月子生活迷思大破解之清潔衛生篇｜衛教互動小遊戲" />
+  <meta
+    name="twitter:description"
+    content="4 題是非問答帶產婦與家人輕鬆破除坐月子常見迷思，總分 100 分！"
+  />
+  <meta name="twitter:image" content="assets/og-share.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <!-- 柔和背景裝飾層 -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-blob bg-blob--1"></span>
+    <span class="bg-blob bg-blob--2"></span>
+    <span class="bg-blob bg-blob--3"></span>
+  </div>
+
+  <!-- 主遊戲舞台 -->
+  <main class="game-stage">
+    <div class="game-shell card">
+      <!-- 白框內頂部：左上角「臺南市到宅坐月子」Logo + 右上角圖二角色 -->
+      <header class="card-top-bar">
+        <div class="corner-logo corner-logo--top-left">
+          <img
+            src="assets/logo-tainan-postpartum.png"
+            alt="臺南市到宅坐月子 Logo"
+            class="logo-img logo-img--top-left"
+          />
+        </div>
+        <div class="corner-logo corner-logo--top-right">
+          <img
+            src="assets/char-top-right.png"
+            alt="臺南市到宅坐月子服務人員插畫"
+            class="logo-img char-img--top-right"
+          />
+        </div>
+      </header>
+
+      <!-- 1. 起始畫面 -->
+      <section id="screen-start" class="screen-card is-active" aria-labelledby="game-title">
+        <h1 id="game-title" class="game-title">月子生活迷思大破解<br />清潔衛生篇</h1>
+        <p class="game-subtitle">
+          常見的「坐月子禁忌」，哪些是真的、哪些其實是迷思呢？<br />
+          快和家人一起來挑戰，把正確照護知識帶回家！
+        </p>
+
+        <div class="rules-box" aria-label="遊戲玩法說明">
+          <h2 class="rules-heading">玩法說明</h2>
+          <ul class="rules-list">
+            <li>
+              <span class="rule-icon" aria-hidden="true">📝</span>
+              <span><strong>題數與配分：</strong>共 4 題是非題，每題 25 分，答錯不計分，總分 100 分。</span>
+            </li>
+            <li>
+              <span class="rule-icon" aria-hidden="true">🖱️</span>
+              <span><strong>滑鼠作答：</strong>全程以滑鼠左鍵點擊「正確」或「錯誤」按鈕作答（手機亦可直接點擊）。</span>
+            </li>
+            <li>
+              <span class="rule-icon" aria-hidden="true">⌨️</span>
+              <span><strong>暫停控制：</strong>遊戲進行中按下鍵盤 <kbd>空白鍵</kbd> 可暫停與繼續遊戲。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-start" type="button" class="btn btn-primary btn-lg">
+            <span>開始遊戲</span>
+            <span class="btn-arrow" aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 進行中畫面 -->
+      <section id="screen-quiz" class="screen-card" aria-live="polite" hidden>
+        <!-- 上方狀態面板：目前題數與累積分數 -->
+        <div class="status-panel">
+          <div class="status-pill status-pill--progress">
+            <span class="status-label">目前題數</span>
+            <span id="status-progress" class="status-value">1 / 4</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-fill" style="width: 25%"></div>
+          </div>
+          <div class="status-pill status-pill--score">
+            <span class="status-label">累積分數</span>
+            <span id="status-score" class="status-value">0 分</span>
+          </div>
+        </div>
+
+        <!-- 中央題目區 -->
+        <div class="question-area">
+          <div class="question-header">
+            <span id="question-badge" class="q-badge">Q1</span>
+            <span class="q-points-tag">本題 25 分</span>
+          </div>
+
+          <div id="question-illustration" class="question-illustration" aria-hidden="true"></div>
+
+          <h2 id="question-text" class="question-text">題目載入中...</h2>
+        </div>
+
+        <!-- 解析回饋卡片（作答後展開） -->
+        <div id="feedback-box" class="feedback-box" hidden>
+          <div class="feedback-header">
+            <span id="feedback-badge" class="feedback-badge">答對了！</span>
+            <span id="feedback-answer" class="feedback-answer">正確答案：✕ 錯誤</span>
+          </div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+        </div>
+
+        <!-- 下方操作按鈕區 -->
+        <div id="answer-controls" class="answer-grid">
+          <button id="btn-true" type="button" class="btn btn-choice btn-choice--true" data-choice="true">
+            <span class="choice-symbol" aria-hidden="true">○</span>
+            <span>正確</span>
+          </button>
+          <button id="btn-false" type="button" class="btn btn-choice btn-choice--false" data-choice="false">
+            <span class="choice-symbol" aria-hidden="true">✕</span>
+            <span>錯誤</span>
+          </button>
+        </div>
+
+        <div id="next-controls" class="action-row" hidden>
+          <button id="btn-next" type="button" class="btn btn-primary btn-lg">
+            <span id="btn-next-label">下一題</span>
+            <span class="btn-arrow" aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 結算畫面 -->
+      <section id="screen-result" class="screen-card" aria-labelledby="result-heading" hidden>
+        <div class="ribbon-tag">挑戰完成・階級揭曉</div>
+        <h2 id="result-heading" class="result-title">測驗結果揭曉</h2>
+
+        <div class="score-showcase">
+          <div class="score-circle">
+            <span class="score-caption">最終得分</span>
+            <span id="final-score" class="score-number">100</span>
+            <span class="score-unit">分</span>
+          </div>
+          <div class="score-meta">
+            <div id="result-rank-badge" class="rank-badge">
+              <span id="result-rank-icon" class="rank-badge-icon" aria-hidden="true">👑</span>
+              <span class="rank-badge-label">獲得階級：</span>
+              <strong id="result-rank-title" class="rank-badge-title">月子知識王</strong>
+            </div>
+            <p id="final-correct-count" class="correct-count">答對 4 / 4 題</p>
+            <p id="result-comment" class="result-comment"></p>
+          </div>
+        </div>
+
+        <div id="rank-ladder" class="rank-ladder" aria-label="答題階級一覽"></div>
+
+        <div class="reminder-box" role="note">
+          <div class="reminder-badge">貼心小提醒</div>
+          <p class="reminder-text">
+            坐月子首重「<strong>均衡飲食、適度活動、良好清潔與保暖</strong>」，依個人身體狀況調整，才能坐得健康又舒適！
+          </p>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-restart" type="button" class="btn btn-primary">
+            <span aria-hidden="true">↻</span>
+            <span>再玩一次</span>
+          </button>
+          <button id="btn-share-fb" type="button" class="btn btn-facebook">
+            <svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.25 0-1.64.78-1.64 1.58v1.86h2.79l-.45 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"
+              />
+            </svg>
+            <span>分享至 Facebook</span>
+          </button>
+        </div>
+        <p id="share-feedback" class="share-feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- 白框內底部列：左下角圖一角色 + 中央暫停提示 + 右下角「公益彩券 財政部關心您」Logo -->
+      <footer class="card-bottom-bar">
+        <div class="corner-logo corner-logo--bottom-left">
+          <img
+            src="assets/char-bottom-left.png"
+            alt="懷抱寶寶的照護人員插畫"
+            class="logo-img char-img--bottom-left"
+          />
+        </div>
+
+        <div id="pause-hint" class="pause-hint" aria-hidden="false" hidden>
+          <span class="pause-hint-dot" aria-hidden="true"></span>
+          <span>進行中按 <kbd>空白鍵</kbd> 可暫停遊戲</span>
+        </div>
+
+        <div class="corner-logo corner-logo--bottom-right">
+          <img
+            src="assets/logo-public-lottery.png"
+            alt="公益彩券 關懷・希望・愛 財政部關心您 Logo"
+            class="logo-img logo-img--bottom-right"
+          />
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- 暫停中半透明遮罩 -->
+  <div
+    id="pause-overlay"
+    class="pause-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pause-title"
+    hidden
+  >
+    <div class="pause-modal">
+      <div class="pause-icon" aria-hidden="true">⏸</div>
+      <h2 id="pause-title" class="pause-title">遊戲暫停中</h2>
+      <p class="pause-desc">
+        休息一下沒關係！<br />
+        再次按下 <kbd>空白鍵</kbd> 或點擊下方按鈕即可繼續遊戲。
+      </p>
+      <button id="btn-resume" type="button" class="btn btn-primary btn-lg">
+        <span>繼續遊戲</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>
